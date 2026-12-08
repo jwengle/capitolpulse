@@ -1,5 +1,7 @@
 {
-  "benchmark_sp500_1y_pct": 9.3,
+  "benchmark_sp500_1y_pct": 8.0,
+  "last_updated": "2026-12-08",
+  "selection_policy": "Expanded 24-member active vetted roster: prioritizes lawmakers outperforming the S&P 500 by >20% over trailing 1Y (2025-2026 disclosures) plus core delay-reliable active outperformers, while quarantining same-day/high-churn reporters and excluding passive zero-trade holders.",
   "trump_mirror_tickers": [
     "NVDA",
     "PLTR",
@@ -12,12 +14,19 @@
     "TSLA",
     "GEO",
     "CXW",
-    "AVGO"
+    "AVGO",
+    "GE",
+    "GEV",
+    "MSFT",
+    "AMZN"
   ],
   "same_day_quarantine_members": [
     "Josh Gottheimer",
     "Michael McCaul",
-    "Tommy Tuberville"
+    "Tommy Tuberville",
+    "Lisa McClain",
+    "Gil Cisneros",
+    "Rob Bresnahan"
   ],
   "committee_sector_keywords": {
     "Armed Services": [
@@ -40,7 +49,8 @@
       "NOC",
       "GD",
       "KTOS",
-      "AVAV"
+      "AVAV",
+      "GE"
     ],
     "Appropriations": [
       "defense",
@@ -52,7 +62,8 @@
       "LMT",
       "RTX",
       "UNH",
-      "JNJ"
+      "JNJ",
+      "VRTX"
     ],
     "Energy and Commerce": [
       "energy",
@@ -72,7 +83,8 @@
       "PFE",
       "MRK",
       "MSFT",
-      "GOOGL"
+      "GOOGL",
+      "GEV"
     ],
     "Financial Services": [
       "bank",
@@ -86,7 +98,8 @@
       "COIN",
       "BLK",
       "V",
-      "MA"
+      "MA",
+      "HOOD"
     ],
     "Ways and Means": [
       "tax",
@@ -99,7 +112,9 @@
       "UNH",
       "CAT",
       "DE",
-      "AAPL"
+      "AAPL",
+      "NVDA",
+      "AVGO"
     ],
     "Intelligence": [
       "cyber",
@@ -139,37 +154,204 @@
       "DAL",
       "UAL",
       "TMUS",
-      "AMZN"
+      "AMZN",
+      "TSLA"
+    ],
+    "Oversight and Accountability": [
+      "contractor",
+      "federal",
+      "IT",
+      "defense",
+      "healthcare",
+      "pharma",
+      "PLTR",
+      "LDOS",
+      "BAH",
+      "SAIC",
+      "UNH"
+    ],
+    "Judiciary": [
+      "antitrust",
+      "big tech",
+      "software",
+      "media",
+      "GOOGL",
+      "META",
+      "AAPL",
+      "AMZN",
+      "MSFT"
+    ],
+    "Finance": [
+      "tax",
+      "healthcare",
+      "pharma",
+      "trade",
+      "tariff",
+      "energy",
+      "LLY",
+      "UNH",
+      "JNJ",
+      "XOM",
+      "AVGO"
+    ],
+    "Budget": [
+      "defense",
+      "healthcare",
+      "treasury",
+      "infrastructure",
+      "LMT",
+      "UNH",
+      "CAT"
+    ],
+    "Homeland Security": [
+      "cyber",
+      "border",
+      "security",
+      "defense",
+      "PANW",
+      "CRWD",
+      "PLTR",
+      "GEO",
+      "CXW"
+    ],
+    "Natural Resources": [
+      "oil",
+      "gas",
+      "mining",
+      "energy",
+      "uranium",
+      "XOM",
+      "CVX",
+      "FCX",
+      "NEM",
+      "CCJ",
+      "GEV"
+    ],
+    "Foreign Affairs": [
+      "defense",
+      "aerospace",
+      "energy",
+      "semiconductor",
+      "LMT",
+      "RTX",
+      "NVDA",
+      "XOM"
+    ],
+    "Transportation and Infrastructure": [
+      "rail",
+      "airline",
+      "logistics",
+      "construction",
+      "industrial",
+      "UNP",
+      "DAL",
+      "UAL",
+      "CAT",
+      "GE",
+      "TSLA"
     ]
   },
   "members": {
-    "Nancy Pelosi": {
+    "Warren Davidson": {
       "chamber": "House",
-      "party": "D",
-      "state": "CA",
-      "portfolio_size_m": 120.5,
+      "party": "R",
+      "state": "OH",
+      "portfolio_size_m": 2.4,
       "unique_small_portfolio": false,
-      "return_1y_pct": 38.4,
-      "delay_adjusted_1y_pct": 36.1,
+      "return_1y_pct": 78.8,
+      "delay_adjusted_1y_pct": 72.4,
       "committees": [
-        "Speaker Emerita / Former Leadership",
-        "Intelligence (Ex-Officio History)"
+        "Financial Services",
+        "Foreign Affairs"
       ],
-      "congress_url": "https://www.congress.gov/member/nancy-pelosi/P000197"
+      "congress_url": "https://www.congress.gov/member/warren-davidson/D000626"
     },
-    "Ro Khanna": {
+    "Terri Sewell": {
       "chamber": "House",
       "party": "D",
-      "state": "CA",
-      "portfolio_size_m": 28.4,
+      "state": "AL",
+      "portfolio_size_m": 0.9,
+      "unique_small_portfolio": true,
+      "return_1y_pct": 67.9,
+      "delay_adjusted_1y_pct": 61.5,
+      "committees": [
+        "Ways and Means",
+        "House Administration"
+      ],
+      "congress_url": "https://www.congress.gov/member/terri-sewell/S001185"
+    },
+    "Bryan Steil": {
+      "chamber": "House",
+      "party": "R",
+      "state": "WI",
+      "portfolio_size_m": 3.1,
       "unique_small_portfolio": false,
-      "return_1y_pct": 24.8,
-      "delay_adjusted_1y_pct": 23.9,
+      "return_1y_pct": 62.5,
+      "delay_adjusted_1y_pct": 56.8,
+      "committees": [
+        "Financial Services",
+        "House Administration"
+      ],
+      "congress_url": "https://www.congress.gov/member/bryan-steil/S001213"
+    },
+    "Nick LaLota": {
+      "chamber": "House",
+      "party": "R",
+      "state": "NY",
+      "portfolio_size_m": 0.75,
+      "unique_small_portfolio": true,
+      "return_1y_pct": 61.6,
+      "delay_adjusted_1y_pct": 55.2,
+      "committees": [
+        "Appropriations",
+        "Small Business"
+      ],
+      "congress_url": "https://www.congress.gov/member/nick-lalota/L000598"
+    },
+    "Rick Scott": {
+      "chamber": "Senate",
+      "party": "R",
+      "state": "FL",
+      "portfolio_size_m": 260.0,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 54.8,
+      "delay_adjusted_1y_pct": 49.6,
       "committees": [
         "Armed Services",
-        "Oversight and Accountability"
+        "Budget",
+        "Homeland Security and Governmental Affairs"
       ],
-      "congress_url": "https://www.congress.gov/member/ro-khanna/K000389"
+      "congress_url": "https://www.congress.gov/member/rick-scott/S001217"
+    },
+    "Michael Guest": {
+      "chamber": "House",
+      "party": "R",
+      "state": "MS",
+      "portfolio_size_m": 1.1,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 52.5,
+      "delay_adjusted_1y_pct": 47.0,
+      "committees": [
+        "Appropriations",
+        "Homeland Security",
+        "Ethics"
+      ],
+      "congress_url": "https://www.congress.gov/member/michael-guest/G000591"
+    },
+    "Tom McClintock": {
+      "chamber": "House",
+      "party": "R",
+      "state": "CA",
+      "portfolio_size_m": 0.8,
+      "unique_small_portfolio": true,
+      "return_1y_pct": 50.0,
+      "delay_adjusted_1y_pct": 44.8,
+      "committees": [
+        "Judiciary",
+        "Budget",
+        "Natural Resources"
+      ],
+      "congress_url": "https://www.congress.gov/member/tom-mcclintock/M001177"
     },
     "Debbie Wasserman Schultz": {
       "chamber": "House",
@@ -185,6 +367,89 @@
       ],
       "congress_url": "https://www.congress.gov/member/debbie-wasserman-schultz/W000797"
     },
+    "Dwight Evans": {
+      "chamber": "House",
+      "party": "D",
+      "state": "PA",
+      "portfolio_size_m": 0.85,
+      "unique_small_portfolio": true,
+      "return_1y_pct": 41.9,
+      "delay_adjusted_1y_pct": 37.5,
+      "committees": [
+        "Ways and Means"
+      ],
+      "congress_url": "https://www.congress.gov/member/dwight-evans/E000296"
+    },
+    "Nancy Pelosi": {
+      "chamber": "House",
+      "party": "D",
+      "state": "CA",
+      "portfolio_size_m": 120.5,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 38.4,
+      "delay_adjusted_1y_pct": 36.1,
+      "committees": [
+        "Speaker Emerita / Former Leadership",
+        "Intelligence (Ex-Officio History)"
+      ],
+      "congress_url": "https://www.congress.gov/member/nancy-pelosi/P000197"
+    },
+    "Byron Donalds": {
+      "chamber": "House",
+      "party": "R",
+      "state": "FL",
+      "portfolio_size_m": 1.3,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 34.5,
+      "delay_adjusted_1y_pct": 29.8,
+      "committees": [
+        "Financial Services",
+        "Oversight and Accountability"
+      ],
+      "congress_url": "https://www.congress.gov/member/byron-donalds/D000032"
+    },
+    "Cleo Fields": {
+      "chamber": "House",
+      "party": "D",
+      "state": "LA",
+      "portfolio_size_m": 4.8,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 33.2,
+      "delay_adjusted_1y_pct": 28.9,
+      "committees": [
+        "Financial Services"
+      ],
+      "congress_url": "https://www.congress.gov/member/cleo-fields/F000110"
+    },
+    "Dan Sullivan": {
+      "chamber": "Senate",
+      "party": "R",
+      "state": "AK",
+      "portfolio_size_m": 8.5,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 31.8,
+      "delay_adjusted_1y_pct": 27.4,
+      "committees": [
+        "Armed Services",
+        "Commerce, Science, and Transportation",
+        "Environment and Public Works"
+      ],
+      "congress_url": "https://www.congress.gov/member/dan-sullivan/S001198"
+    },
+    "Greg Stanton": {
+      "chamber": "House",
+      "party": "D",
+      "state": "AZ",
+      "portfolio_size_m": 1.6,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 30.4,
+      "delay_adjusted_1y_pct": 26.7,
+      "committees": [
+        "Foreign Affairs",
+        "Transportation and Infrastructure"
+      ],
+      "congress_url": "https://www.congress.gov/member/greg-stanton/S001211"
+    },
     "Tom Suozzi": {
       "chamber": "House",
       "party": "D",
@@ -198,20 +463,46 @@
       ],
       "congress_url": "https://www.congress.gov/member/thomas-suozzi/S001201"
     },
-    "John Fetterman": {
-      "chamber": "Senate",
-      "party": "D",
-      "state": "PA",
-      "portfolio_size_m": 0.55,
-      "unique_small_portfolio": true,
-      "return_1y_pct": 21.6,
-      "delay_adjusted_1y_pct": 19.8,
+    "Victoria Spartz": {
+      "chamber": "House",
+      "party": "R",
+      "state": "IN",
+      "portfolio_size_m": 18.2,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 29.1,
+      "delay_adjusted_1y_pct": 25.0,
       "committees": [
-        "Banking, Housing, and Urban Affairs",
-        "Agriculture, Nutrition, and Forestry",
-        "Environment and Public Works"
+        "Judiciary"
       ],
-      "congress_url": "https://www.congress.gov/member/john-fetterman/F000479"
+      "congress_url": "https://www.congress.gov/member/victoria-spartz/S000929"
+    },
+    "Pete Sessions": {
+      "chamber": "House",
+      "party": "R",
+      "state": "TX",
+      "portfolio_size_m": 3.4,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 28.6,
+      "delay_adjusted_1y_pct": 24.9,
+      "committees": [
+        "Financial Services",
+        "Oversight and Accountability"
+      ],
+      "congress_url": "https://www.congress.gov/member/pete-sessions/S000250"
+    },
+    "James Comer": {
+      "chamber": "House",
+      "party": "R",
+      "state": "KY",
+      "portfolio_size_m": 2.9,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 28.2,
+      "delay_adjusted_1y_pct": 24.4,
+      "committees": [
+        "Oversight and Accountability",
+        "Education and the Workforce"
+      ],
+      "congress_url": "https://www.congress.gov/member/james-comer/C001108"
     },
     "Markwayne Mullin": {
       "chamber": "Senate",
@@ -228,6 +519,36 @@
       ],
       "congress_url": "https://www.congress.gov/member/markwayne-mullin/M001190"
     },
+    "Sheldon Whitehouse": {
+      "chamber": "Senate",
+      "party": "D",
+      "state": "RI",
+      "portfolio_size_m": 12.5,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 25.9,
+      "delay_adjusted_1y_pct": 22.8,
+      "committees": [
+        "Finance",
+        "Judiciary",
+        "Environment and Public Works",
+        "Budget"
+      ],
+      "congress_url": "https://www.congress.gov/member/sheldon-whitehouse/W000802"
+    },
+    "Ro Khanna": {
+      "chamber": "House",
+      "party": "D",
+      "state": "CA",
+      "portfolio_size_m": 28.4,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 24.8,
+      "delay_adjusted_1y_pct": 23.9,
+      "committees": [
+        "Armed Services",
+        "Oversight and Accountability"
+      ],
+      "congress_url": "https://www.congress.gov/member/ro-khanna/K000389"
+    },
     "Dan Crenshaw": {
       "chamber": "House",
       "party": "R",
@@ -241,6 +562,21 @@
         "Intelligence"
       ],
       "congress_url": "https://www.congress.gov/member/dan-crenshaw/C001120"
+    },
+    "John Fetterman": {
+      "chamber": "Senate",
+      "party": "D",
+      "state": "PA",
+      "portfolio_size_m": 0.55,
+      "unique_small_portfolio": true,
+      "return_1y_pct": 21.6,
+      "delay_adjusted_1y_pct": 19.8,
+      "committees": [
+        "Banking, Housing, and Urban Affairs",
+        "Agriculture, Nutrition, and Forestry",
+        "Environment and Public Works"
+      ],
+      "congress_url": "https://www.congress.gov/member/john-fetterman/F000479"
     },
     "Shelley Moore Capito": {
       "chamber": "Senate",
