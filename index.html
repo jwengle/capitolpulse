@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CapitolPulse v4 — Congressional, Form 4 &amp; Exit Alert Tracker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #0b1120; color: #e2e8f0; font-family: Inter, system-ui, -apple-system, sans-serif; }
+    .card { background: #111827; border: 1px solid #1f2937; border-radius: 12px; }
+    .tab-active { border-bottom: 2px solid #38bdf8; color: #38bdf8; font-weight: 600; }
+    .sparkline-svg { overflow: visible; }
+    @keyframes pulseBorder { 0%, 100% { border-color: #ef4444; } 50% { border-color: #fca5a5; } }
+    .urgent-alert-box { animation: pulseBorder 1.8s infinite; }
+  </style>
+</head>
+<body class="min-h-screen">
+  <!-- GLOBAL HIGH-PRIORITY RED EXIT ALERT BANNER -->
+  <div id="global-red-banner" class="hidden bg-red-950 border-b-2 border-red-500 text-red-100 px-4 py-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2 font-semibold">
+        <span class="inline-flex h-2.5 w-2.5 rounded-full bg-red-500 animate-ping"></span>
+        <span id="global-red-banner-text">HIGH PRIORITY EXIT ALERT: An imitated trader has sold or unloaded a tracked position!</span>
+      </div>
+      <button onclick="switchTab('tab3')" class="px-3 py-1 rounded bg-red-600 hover:bg-red-500 text-white font-semibold">Inspect Exit Alerts →</button>
+    </div>
+  </div>
+
+  <header class="border-b border-slate-800 bg-slate-950/80 sticky top-0 z-20 backdrop-blur">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+          <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          CapitolPulse <span class="text-xs font-normal px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">v4 Live Agent</span>
+        </h1>
+        <p id="meta-bar" class="text-xs text-slate-400 mt-1">Loading live database from data.json...</p>
+      </div>
+      <div class="flex items-center gap-2 text-xs">
+        <button onclick="exportCSV()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">Export CSV</button>
+        <button onclick="loadData()" class="px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-medium">Refresh Live Data</button>
+      </div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 flex flex-wrap gap-6 text-sm">
+      <button id="btn-tab1" onclick="switchTab('tab1')" class="py-3 tab-active">1. Congressional Alpha (14-Day)</button>
+      <button id="btn-tab2" onclick="switchTab('tab2')" class="py-3 text-slate-400 hover:text-white">2. Corporate Owner Buys (Code P)</button>
+      <button id="btn-tab3" onclick="switchTab('tab3')" class="py-3 text-slate-400 hover:text-white flex items-center gap-2">
+        3. Imitated Positions &amp; Exit Alerts
+        <span id="tab3-alert-pill" class="hidden px-1.5 py-0.5 rounded-full bg-red-600 text-white text-[10px] font-bold">0</span>
+      </button>
+      <button id="btn-tab4" onclick="switchTab('tab4')" class="py-3 text-slate-400 hover:text-white">4. Automation Log</button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 py-6">
+    <!-- TAB 1: CONGRESSIONAL ALPHA -->
+    <section id="tab1" class="space-y-4">
+      <div class="flex flex-wrap gap-3 items-center justify-between">
+        <div class="flex flex-wrap gap-2 text-xs">
+          <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
+            <input type="checkbox" id="flt-overlap" onchange="renderAll()" class="accent-sky-500"> Committee Overlap Only
+          </label>
+          <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
+            <input type="checkbox" id="flt-trump" onchange="renderAll()" class="accent-sky-500"> Mirrors Trump Portfolio
+          </label>
+          <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
+            <input type="checkbox" id="flt-small" onchange="renderAll()" class="accent-sky-500"> Unique Small Portfolio (&lt;$1M)
+          </label>
+        </div>
+        <input id="search-tab1" oninput="renderAll()" placeholder="Filter member or ticker..." class="text-xs px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white w-56" />
+      </div>
+
+      <div class="card overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-900/90 text-slate-400 uppercase tracking-wider border-b border-slate-800">
+            <tr>
+              <th class="p-3">Lawmaker &amp; Reliability</th>
+              <th class="p-3">Trade &amp; Dates</th>
+              <th class="p-3">Entry → Current</th>
+              <th class="p-3">30-Day Sparkline</th>
+              <th class="p-3">Committee Overlap &amp; Links</th>
+              <th class="p-3">Track Exit</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-congress" class="divide-y divide-slate-800/80"></tbody>
+        </table>
+      </div>
+
+      <details class="card p-4 text-xs">
+        <summary class="cursor-pointer font-semibold text-amber-400">Quarantined / Excluded Lawmakers (Same-Day Buy/Sell Reporters)</summary>
+        <div id="quarantine-list" class="mt-3 space-y-2 text-slate-300"></div>
+      </details>
+    </section>
+
+    <!-- TAB 2: CORPORATE OWNER PURCHASES -->
+    <section id="tab2" class="hidden space-y-4">
+      <div class="flex flex-wrap gap-3 items-center justify-between">
+        <div class="flex flex-wrap gap-2 text-xs">
+          <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 cursor-pointer">
+            <input type="checkbox" id="flt-biotech" onchange="renderAll()" class="accent-emerald-500"> Biotech Priority Only
+          </label>
+          <span class="px-3 py-1.5 rounded-lg bg-emerald-950/50 border border-emerald-800/60 text-emerald-300">
+            Enforced: Direct Personal Code P · &gt;$1M · &gt;10% Pos Inc · &ge;2% YoY Share Reduction
+          </span>
+        </div>
+        <input id="search-tab2" oninput="renderAll()" placeholder="Filter ticker or insider..." class="text-xs px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-white w-56" />
+      </div>
+
+      <div class="card overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-900/90 text-slate-400 uppercase tracking-wider border-b border-slate-800">
+            <tr>
+              <th class="p-3">Company &amp; Sector</th>
+              <th class="p-3">Insider &amp; Materiality</th>
+              <th class="p-3">Value &amp; Buyback</th>
+              <th class="p-3">Entry → Current</th>
+              <th class="p-3">30-Day Sparkline</th>
+              <th class="p-3">Track Exit</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-insider" class="divide-y divide-slate-800/80"></tbody>
+        </table>
+      </div>
+
+      <details class="card p-4 text-xs">
+        <summary class="cursor-pointer font-semibold text-rose-400">Auto-Rejected Form 4 Filings Audit Log</summary>
+        <div id="rejected-list" class="mt-3 space-y-2 text-slate-300"></div>
+      </details>
+    </section>
+
+    <!-- TAB 3: IMITATED POSITIONS & HIGH-PRIORITY RED EXIT ALERTS -->
+    <section id="tab3" class="hidden space-y-5">
+      <div class="card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-semibold text-white">Add an Imitated Position to Exit Monitor</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Every run of <code class="text-sky-300">agent.py</code> scans House/Senate PTRs (Sales/Exchanges) and SEC EDGAR Form 4s (Codes S, D, G, J, K, U) for any position listed here and triggers a <b class="text-red-400">HIGH PRIORITY RED ALERT</b> + urgent Gmail notification if the trader unloads.</p>
+          </div>
+          <div class="flex gap-2 text-xs">
+            <button onclick="simulateRedAlert()" class="px-3 py-1.5 rounded-lg bg-red-950 hover:bg-red-900 text-red-200 border border-red-700">Preview Red Alert</button>
+            <button onclick="downloadImitatedJSON()" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-medium">Download imitated_positions.json</button>
+          </div>
+        </div>
+
+        <form id="add-imitated-form" onsubmit="addImitatedPosition(event)" class="grid grid-cols-1 md:grid-cols-6 gap-3 text-xs">
+          <input id="imp-name" required placeholder="Politician or Insider Name" class="md:col-span-2 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+          <select id="imp-type" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white">
+            <option value="politician">Politician (Congress)</option>
+            <option value="insider">Corporate Insider (Form 4)</option>
+          </select>
+          <input id="imp-ticker" required placeholder="Ticker (e.g. PLTR)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white uppercase" />
+          <input id="imp-price" type="number" step="0.01" placeholder="My Entry Price ($)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+          <button type="submit" class="px-4 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-semibold">+ Monitor Exit</button>
+          <input id="imp-date" type="date" class="md:col-span-2 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+          <input id="imp-notes" placeholder="Optional notes (e.g. thesis or target)" class="md:col-span-4 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-white" />
+        </form>
+        <p class="text-[11px] text-slate-400">Tip: Changes save instantly in your browser. Click <b>Download imitated_positions.json</b> and replace that file in your GitHub repo so the daily background GitHub Action scans your new entries automatically.</p>
+      </div>
+
+      <div class="card overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead class="bg-slate-900/90 text-slate-400 uppercase tracking-wider border-b border-slate-800">
+            <tr>
+              <th class="p-3">Exit Status</th>
+              <th class="p-3">Imitated Trader &amp; Stock</th>
+              <th class="p-3">Entry → Current</th>
+              <th class="p-3">30-Day Sparkline</th>
+              <th class="p-3">Detected Exit / Unload Events</th>
+              <th class="p-3">Action</th>
+            </tr>
+          </thead>
+          <tbody id="tbody-imitated" class="divide-y divide-slate-800/80"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- TAB 4: AUTOMATION LOG -->
+    <section id="tab4" class="hidden space-y-4">
+      <div class="card p-5 space-y-3">
+        <h2 class="text-sm font-semibold text-white">Scheduled GitHub Actions Run History</h2>
+        <p class="text-xs text-slate-400">Runs weekdays at 7:00 AM CST via GitHub Actions, scraping House Clerk XML/PDF, Senate eFD HTML, and SEC EDGAR Form 4 XML, scanning all Tab 3 imitated positions for exits, and emailing <span class="text-sky-400">engle.jonathan@gmail.com</span>.</p>
+        <div id="changelog-list" class="space-y-2 text-xs"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let DB = null;
+    const LOCAL_KEY = 'capitolpulse_imitated_v4';
+    let simulatedAlert = false;
+
+    document.getElementById('imp-date').value = new Date().toISOString().slice(0, 10);
+
+    function getMergedImitated() {
+      const serverList = (DB && DB.imitated_positions) ? DB.imitated_positions : [];
+      let localList = [];
+      try { localList = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]'); } catch (e) {}
+      const byId = new Map();
+      serverList.forEach(item => byId.set(item.id, { ...item }));
+      localList.forEach(item => {
+        if (item._deleted) { byId.delete(item.id); }
+        else if (!byId.has(item.id)) { byId.set(item.id, item); }
+      });
+      const merged = Array.from(byId.values());
+      if (simulatedAlert && merged.length > 0) {
+        merged[0] = {
+          ...merged[0],
+          status: 'RED_ALERT',
+          exit_events: [{
+            event_type: merged[0].trader_type === 'insider' ? 'SEC Form 4 Code S (Open-Market Sale) [DEMO]' : 'Congressional Sale (Full) [DEMO]',
+            tx_date: new Date().toISOString().slice(0, 10),
+            disclosure_date: new Date().toISOString().slice(0, 10),
+            detail: `[SIMULATED PREVIEW] ${merged[0].trader_name} disclosed unloading ${merged[0].ticker}. Real runs trigger this automatically from House/Senate/SEC filings.`,
+            filing_url: '#'
+          }]
+        };
+      }
+      merged.sort((a, b) => (a.status === 'RED_ALERT' ? -1 : 1) - (b.status === 'RED_ALERT' ? -1 : 1));
+      return merged;
+    }
+
+    function saveLocalDelta(item) {
+      let localList = [];
+      try { localList = JSON.parse(localStorage.getItem(LOCAL_KEY) || '[]'); } catch (e) {}
+      localList = localList.filter(x => x.id !== item.id);
+      localList.push(item);
+      localStorage.setItem(LOCAL_KEY, JSON.stringify(localList));
+    }
+
+    function addImitatedPosition(e) {
+      e.preventDefault();
+      const name = document.getElementById('imp-name').value.trim();
+      const type = document.getElementById('imp-type').value;
+      const ticker = document.getElementById('imp-ticker').value.trim().toUpperCase();
+      const priceVal = parseFloat(document.getElementById('imp-price').value);
+      const dateVal = document.getElementById('imp-date').value || new Date().toISOString().slice(0, 10);
+      const notes = document.getElementById('imp-notes').value.trim();
+
+      saveLocalDelta({
+        id: 'IMIT-' + Date.now(),
+        trader_name: name,
+        trader_type: type,
+        ticker: ticker,
+        company: ticker,
+        entry_date: dateVal,
+        entry_price: isNaN(priceVal) ? null : priceVal,
+        current_price: isNaN(priceVal) ? null : priceVal,
+        pct_change: 0,
+        sparkline: [],
+        purchase_idx: 0,
+        notes: notes || 'Added manually via dashboard — download imitated_positions.json to sync with GitHub Actions.',
+        status: 'HOLDING',
+        exit_events: []
+      });
+      document.getElementById('add-imitated-form').reset();
+      document.getElementById('imp-date').value = new Date().toISOString().slice(0, 10);
+      renderAll();
+    }
+
+    function quickImitate(traderName, traderType, ticker, price) {
+      saveLocalDelta({
+        id: 'IMIT-' + ticker + '-' + Date.now(),
+        trader_name: traderName,
+        trader_type: traderType,
+        ticker: ticker,
+        company: ticker,
+        entry_date: new Date().toISOString().slice(0, 10),
+        entry_price: price || null,
+        current_price: price || null,
+        pct_change: 0,
+        sparkline: [],
+        purchase_idx: 0,
+        notes: `Added from ${traderType === 'politician' ? 'Tab 1' : 'Tab 2'} — download imitated_positions.json to sync with GitHub Actions.`,
+        status: 'HOLDING',
+        exit_events: []
+      });
+      switchTab('tab3');
+      renderAll();
+    }
+
+    function removeImitated(id) {
+      saveLocalDelta({ id, _deleted: true });
+      renderAll();
+    }
+
+    function simulateRedAlert() {
+      simulatedAlert = !simulatedAlert;
+      renderAll();
+    }
+
+    function downloadImitatedJSON() {
+      const clean = getMergedImitated().map(p => ({
+        id: p.id,
+        trader_name: p.trader_name,
+        trader_type: p.trader_type,
+        ticker: p.ticker,
+        entry_date: p.entry_date,
+        entry_price: p.entry_price,
+        notes: p.notes
+      }));
+      const blob = new Blob([JSON.stringify(clean, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'imitated_positions.json';
+      a.click();
+    }
+
+    function buildSparkline(prices, purchaseIdx) {
+      if (!prices || prices.length < 2) return '<span class="text-slate-500">Pending next run</span>';
+      const w = 115, h = 32, pad = 4;
+      const min = Math.min(...prices), max = Math.max(...prices);
+      const span = (max - min) || 1;
+      const pts = prices.map((p, i) => {
+        const x = pad + (i / (prices.length - 1)) * (w - pad * 2);
+        const y = h - pad - ((p - min) / span) * (h - pad * 2);
+        return [x.toFixed(1), y.toFixed(1)];
+      });
+      const isUp = prices[prices.length - 1] >= prices[purchaseIdx || 0];
+      const stroke = isUp ? '#10b981' : '#f43f5e';
+      const pIdx = Math.min(Math.max(purchaseIdx || 0, 0), pts.length - 1);
+      const [px, py] = pts[pIdx];
+      const title = `30d Min: $${min.toFixed(2)} | Max: $${max.toFixed(2)} | Entry: $${prices[pIdx].toFixed(2)} | Now: $${prices[prices.length - 1].toFixed(2)}`;
+      return `<svg class="sparkline-svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><title>${title}</title>
+        <polyline fill="none" stroke="${stroke}" stroke-width="1.8" points="${pts.map(p => p.join(',')).join(' ')}" />
+        <circle cx="${px}" cy="${py}" r="3.2" fill="#f59e0b" stroke="#0f172a" stroke-width="1" />
+      </svg>`;
+    }
+
+    function switchTab(id) {
+      ['tab1', 'tab2', 'tab3', 'tab4'].forEach(t => {
+        document.getElementById(t).classList.toggle('hidden', t !== id);
+        const btn = document.getElementById('btn-' + t);
+        btn.classList.toggle('tab-active', t === id);
+        btn.classList.toggle('text-slate-400', t !== id);
+      });
+    }
+
+    function renderAll() {
+      if (!DB) return;
+      const imitated = getMergedImitated();
+      const alertCount = imitated.filter(p => p.status === 'RED_ALERT').length;
+
+      // Global Red Banner & Tab 3 Pill
+      const banner = document.getElementById('global-red-banner');
+      const pill = document.getElementById('tab3-alert-pill');
+      if (alertCount > 0) {
+        banner.classList.remove('hidden');
+        document.getElementById('global-red-banner-text').textContent =
+          `HIGH PRIORITY EXIT ALERT: ${alertCount} imitated trader(s) sold or unloaded a tracked stock!`;
+        pill.classList.remove('hidden');
+        pill.textContent = alertCount;
+      } else {
+        banner.classList.add('hidden');
+        pill.classList.add('hidden');
+      }
+
+      document.getElementById('meta-bar').innerHTML =
+        `Last Sync: <b class="text-slate-200">${DB.last_updated_utc}</b> · S&P 500 1Y: <b class="text-emerald-400">+${DB.sp500_1y_return_pct}%</b> · Monitored Exits: <b>${imitated.length}</b> · Red Alerts: <b class="${alertCount ? 'text-red-400' : 'text-emerald-400'}">${alertCount}</b>`;
+
+      // Tab 1
+      const onlyOverlap = document.getElementById('flt-overlap').checked;
+      const onlyTrump = document.getElementById('flt-trump').checked;
+      const onlySmall = document.getElementById('flt-small').checked;
+      const q1 = document.getElementById('search-tab1').value.toLowerCase();
+
+      const congRows = (DB.congress_trades || []).filter(r => {
+        if (onlyOverlap && !r.committee_overlap) return false;
+        if (onlyTrump && !r.mirrors_trump) return false;
+        if (onlySmall && !r.unique_small_portfolio) return false;
+        if (q1 && !(r.member + ' ' + r.ticker + ' ' + r.company).toLowerCase().includes(q1)) return false;
+        return true;
+      });
+
+      document.getElementById('tbody-congress').innerHTML = congRows.map(r => {
+        const pct = Number(r.pct_change || 0);
+        const pctClass = pct >= 0 ? 'text-emerald-400' : 'text-rose-400';
+        const links = (r.legislative_links || []).map(l => `<a href="${l.url}" target="_blank" class="text-sky-400 hover:underline mr-3">↗ ${l.label}</a>`).join('');
+        return `<tr class="hover:bg-slate-800/40">
+          <td class="p-3 align-top">
+            <div class="font-semibold text-white">${r.member} <span class="text-slate-400 font-normal">(${r.party}-${r.state})</span></div>
+            <div class="text-slate-400 mt-0.5">1Y: <span class="text-emerald-400">+${r.return_1y_pct}%</span> · Lag Gap: ${r.lag_gap_pct}% · $${r.portfolio_size_m}M</div>
+          </td>
+          <td class="p-3 align-top">
+            <div class="font-bold text-white">${r.ticker} <span class="font-normal text-slate-300">(${r.tx_type})</span></div>
+            <div class="text-slate-400">${r.amount_range} · ${r.owner}</div>
+            <div class="text-slate-500 text-[11px] mt-0.5">Traded ${r.trade_date} · Filed ${r.disclosure_date}</div>
+          </td>
+          <td class="p-3 align-top whitespace-nowrap">
+            <div>$${r.purchase_price ?? 'N/A'} → <b class="text-white">$${r.current_price ?? 'N/A'}</b></div>
+            <div class="${pctClass} font-semibold mt-0.5">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</div>
+          </td>
+          <td class="p-3 align-top">${buildSparkline(r.sparkline, r.purchase_idx)}</td>
+          <td class="p-3 align-top max-w-sm">
+            ${r.committee_overlap ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 font-semibold text-[10px] mr-1">COMMITTEE OVERLAP</span>' : ''}
+            ${r.mirrors_trump ? '<span class="px-1.5 py-0.5 rounded bg-sky-500/20 text-sky-300 font-semibold text-[10px]">MIRRORS TRUMP</span>' : ''}
+            <div class="text-slate-300 mt-1">${r.committee_detail}</div>
+            <div class="mt-1 text-[11px]">${links}</div>
+          </td>
+          <td class="p-3 align-top">
+            <button onclick="quickImitate('${r.member.replace(/'/g, "\'")}', 'politician', '${r.ticker}', ${r.current_price || 0})" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-sky-600 text-sky-300 hover:text-white border border-slate-700 whitespace-nowrap">+ Imitate</button>
+          </td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="6" class="p-6 text-center text-slate-400">No matching congressional trades in the 14-day window.</td></tr>';
+
+      document.getElementById('quarantine-list').innerHTML = (DB.quarantined_congress || [])
+        .map(q => `<div class="p-2 rounded bg-slate-900 border border-slate-800"><b class="text-white">${q.member}</b> — ${q.reason} <span class="text-slate-500">(${q.last_checked})</span></div>`).join('');
+
+      // Tab 2
+      const onlyBio = document.getElementById('flt-biotech').checked;
+      const q2 = document.getElementById('search-tab2').value.toLowerCase();
+      const insRows = (DB.insider_trades || []).filter(r => {
+        if (onlyBio && !r.is_biotech) return false;
+        if (q2 && !(r.ticker + ' ' + r.company + ' ' + r.insider_name).toLowerCase().includes(q2)) return false;
+        return true;
+      });
+
+      document.getElementById('tbody-insider').innerHTML = insRows.map(r => {
+        const pct = Number(r.pct_change || 0);
+        const pctClass = pct >= 0 ? 'text-emerald-400' : 'text-rose-400';
+        return `<tr class="hover:bg-slate-800/40">
+          <td class="p-3 align-top">
+            <div class="font-bold text-white">${r.ticker} ${r.is_biotech ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] ml-1">Biotech</span>' : ''}</div>
+            <div class="text-slate-400">${r.company}</div>
+            <a href="${r.sec_url}" target="_blank" class="text-sky-400 hover:underline text-[11px]">↗ SEC EDGAR Form 4</a>
+          </td>
+          <td class="p-3 align-top">
+            <div class="font-semibold text-white">${r.insider_name}</div>
+            <div class="text-slate-400">${r.insider_role} · ${r.tx_code}</div>
+            <div class="text-slate-500 text-[11px] mt-0.5">${r.materiality_note}</div>
+          </td>
+          <td class="p-3 align-top whitespace-nowrap">
+            <div class="font-bold text-white">$${Number(r.trade_value_usd).toLocaleString()}</div>
+            <div class="text-emerald-400 text-[11px]">+${r.position_increase_pct}% Position</div>
+            <div class="text-sky-300 text-[11px]">-${r.net_share_reduction_yoy_pct}% Net Shares/Yr</div>
+          </td>
+          <td class="p-3 align-top whitespace-nowrap">
+            <div>$${r.purchase_price} → <b class="text-white">$${r.current_price}</b></div>
+            <div class="${pctClass} font-semibold mt-0.5">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</div>
+          </td>
+          <td class="p-3 align-top">${buildSparkline(r.sparkline, r.purchase_idx)}</td>
+          <td class="p-3 align-top">
+            <button onclick="quickImitate('${r.insider_name.replace(/'/g, "\'")}', 'insider', '${r.ticker}', ${r.current_price || 0})" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-emerald-600 text-emerald-300 hover:text-white border border-slate-700 whitespace-nowrap">+ Imitate</button>
+          </td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="6" class="p-6 text-center text-slate-400">No qualifying Form 4 Direct Code P trades found.</td></tr>';
+
+      document.getElementById('rejected-list').innerHTML = (DB.rejected_insiders || [])
+        .map(x => `<div class="p-2 rounded bg-slate-900 border border-slate-800"><b class="text-white">${x.ticker}</b> (${x.insider}) — ${x.reason} <span class="text-slate-500">(${x.date})</span></div>`).join('');
+
+      // Tab 3: Imitated Positions & Exit Alerts
+      document.getElementById('tbody-imitated').innerHTML = imitated.map(p => {
+        const isRed = p.status === 'RED_ALERT';
+        const pct = Number(p.pct_change || 0);
+        const pctClass = pct >= 0 ? 'text-emerald-400' : 'text-rose-400';
+        const rowClass = isRed ? 'bg-red-950/60 border-l-4 border-l-red-500 urgent-alert-box' : 'hover:bg-slate-800/40';
+        const badge = isRed
+          ? '<span class="inline-flex items-center gap-1 px-2 py-1 rounded bg-red-600 text-white font-bold text-[10px]">🚨 HIGH PRIORITY EXIT</span>'
+          : '<span class="inline-flex items-center px-2 py-1 rounded bg-emerald-950 text-emerald-300 border border-emerald-800 font-semibold text-[10px]">✓ HOLDING (NO EXIT)</span>';
+
+        const exitHtml = (p.exit_events && p.exit_events.length)
+          ? p.exit_events.map(ev => `<div class="p-2 rounded bg-red-900/60 border border-red-500/60 text-red-100 mb-1">
+              <div class="font-bold text-white">${ev.event_type} (${ev.tx_date})</div>
+              <div class="text-[11px] mt-0.5">${ev.detail}</div>
+              ${ev.filing_url && ev.filing_url !== '#' ? `<a href="${ev.filing_url}" target="_blank" class="text-red-300 underline text-[11px]">View Official Filing ↗</a>` : ''}
+            </div>`).join('')
+          : `<div class="text-slate-400">No disclosed sales or unloading detected since ${p.entry_date}.</div>`;
+
+        return `<tr class="${rowClass}">
+          <td class="p-3 align-top whitespace-nowrap">${badge}</td>
+          <td class="p-3 align-top">
+            <div class="font-bold text-white">${p.ticker} <span class="text-slate-400 font-normal">· ${p.trader_name}</span></div>
+            <div class="text-[11px] text-slate-400 capitalize">${p.trader_type} · Entered ${p.entry_date}</div>
+            ${p.notes ? `<div class="text-[11px] text-slate-500 mt-0.5">${p.notes}</div>` : ''}
+          </td>
+          <td class="p-3 align-top whitespace-nowrap">
+            <div>$${p.entry_price ?? 'N/A'} → <b class="text-white">$${p.current_price ?? 'N/A'}</b></div>
+            <div class="${pctClass} font-semibold mt-0.5">${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%</div>
+          </td>
+          <td class="p-3 align-top">${buildSparkline(p.sparkline, p.purchase_idx)}</td>
+          <td class="p-3 align-top max-w-md">${exitHtml}</td>
+          <td class="p-3 align-top">
+            <button onclick="removeImitated('${p.id}')" class="px-2 py-1 rounded bg-slate-800 hover:bg-rose-700 text-slate-300 hover:text-white text-[11px]">Remove</button>
+          </td>
+        </tr>`;
+      }).join('') || '<tr><td colspan="6" class="p-6 text-center text-slate-400">No imitated positions added yet. Use the form above or click "+ Imitate" on Tab 1 or Tab 2.</td></tr>';
+
+      // Tab 4
+      document.getElementById('changelog-list').innerHTML = (DB.changelog || [])
+        .map(c => `<div class="p-2.5 rounded bg-slate-900 border border-slate-800"><span class="text-sky-400 font-mono">${c.timestamp}</span> <b class="${c.action === 'EXIT_ALERT' ? 'text-red-400' : 'text-white'} mx-2">[${c.action}]</b> ${c.summary}</div>`).join('');
+    }
+
+    function exportCSV() {
+      if (!DB) return;
+      const rows = [['Tab', 'Trader', 'Ticker', 'Date', 'EntryPrice', 'CurrentPrice', 'PctChange', 'Status']];
+      (DB.congress_trades || []).forEach(r => rows.push(['Congress', r.member, r.ticker, r.trade_date, r.purchase_price, r.current_price, r.pct_change, r.committee_overlap ? 'OVERLAP' : 'OK']));
+      (DB.insider_trades || []).forEach(r => rows.push(['Insider', r.insider_name, r.ticker, r.trade_date, r.purchase_price, r.current_price, r.pct_change, 'DIRECT_CODE_P']));
+      getMergedImitated().forEach(p => rows.push(['Imitated', p.trader_name, p.ticker, p.entry_date, p.entry_price, p.current_price, p.pct_change, p.status]));
+      const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'capitolpulse-v4-export.csv';
+      a.click();
+    }
+
+    async function loadData() {
+      try {
+        const res = await fetch('./data.json?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        DB = await res.json();
+        renderAll();
+      } catch (e) {
+        document.getElementById('meta-bar').innerHTML =
+          '<span class="text-amber-400">Could not fetch ./data.json (open via GitHub Pages or a local web server).</span>';
+      }
+    }
+    loadData();
+  </script>
+</body>
+</html>

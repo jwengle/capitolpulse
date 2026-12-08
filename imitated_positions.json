@@ -1,0 +1,20 @@
+[
+  {
+    "id": "IMIT-001",
+    "trader_name": "Ro Khanna",
+    "trader_type": "politician",
+    "ticker": "PLTR",
+    "entry_date": "2026-12-03",
+    "entry_price": 66.4,
+    "notes": "Imitated House Armed Services committee-overlap purchase."
+  },
+  {
+    "id": "IMIT-002",
+    "trader_name": "Reshma Kewalramani",
+    "trader_type": "insider",
+    "ticker": "VRTX",
+    "entry_date": "2026-11-15",
+    "entry_price": 464.8,
+    "notes": "Imitated CEO $2.45M Direct Code P open-market purchase."
+  }
+]

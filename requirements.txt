@@ -1,0 +1,6 @@
+requests>=2.31.0
+beautifulsoup4>=4.12.3
+lxml>=5.2.0
+pdfplumber>=0.11.0
+yfinance>=0.2.40
+pandas>=2.2.0

@@ -1,0 +1,261 @@
+{
+  "benchmark_sp500_1y_pct": 9.3,
+  "trump_mirror_tickers": [
+    "NVDA",
+    "PLTR",
+    "LMT",
+    "RTX",
+    "XOM",
+    "CVX",
+    "COIN",
+    "HOOD",
+    "TSLA",
+    "GEO",
+    "CXW",
+    "AVGO"
+  ],
+  "same_day_quarantine_members": [
+    "Josh Gottheimer",
+    "Michael McCaul",
+    "Tommy Tuberville"
+  ],
+  "committee_sector_keywords": {
+    "Armed Services": [
+      "defense",
+      "aerospace",
+      "missile",
+      "drone",
+      "ammunition",
+      "military",
+      "cyber",
+      "Lockheed",
+      "RTX",
+      "Palantir",
+      "Northrop",
+      "General Dynamics",
+      "Kratos",
+      "AeroVironment",
+      "LMT",
+      "PLTR",
+      "NOC",
+      "GD",
+      "KTOS",
+      "AVAV"
+    ],
+    "Appropriations": [
+      "defense",
+      "infrastructure",
+      "energy",
+      "healthcare",
+      "contractor",
+      "Boeing",
+      "LMT",
+      "RTX",
+      "UNH",
+      "JNJ"
+    ],
+    "Energy and Commerce": [
+      "energy",
+      "oil",
+      "gas",
+      "semiconductor",
+      "pharma",
+      "biotech",
+      "telecom",
+      "utility",
+      "NVDA",
+      "AVGO",
+      "XOM",
+      "CVX",
+      "VRTX",
+      "LLY",
+      "PFE",
+      "MRK",
+      "MSFT",
+      "GOOGL"
+    ],
+    "Financial Services": [
+      "bank",
+      "fintech",
+      "crypto",
+      "insurance",
+      "asset management",
+      "JPM",
+      "GS",
+      "BAC",
+      "COIN",
+      "BLK",
+      "V",
+      "MA"
+    ],
+    "Ways and Means": [
+      "tax",
+      "healthcare",
+      "pharma",
+      "multinational",
+      "manufacturing",
+      "industrial",
+      "LLY",
+      "UNH",
+      "CAT",
+      "DE",
+      "AAPL"
+    ],
+    "Intelligence": [
+      "cyber",
+      "cloud",
+      "satellite",
+      "AI",
+      "data",
+      "PLTR",
+      "PANW",
+      "CRWD",
+      "MSFT",
+      "AMZN",
+      "GOOGL",
+      "NVDA"
+    ],
+    "Banking, Housing, and Urban Affairs": [
+      "bank",
+      "housing",
+      "crypto",
+      "mortgage",
+      "fintech",
+      "JPM",
+      "COIN",
+      "DHI",
+      "LEN",
+      "BLK"
+    ],
+    "Commerce, Science, and Transportation": [
+      "semiconductor",
+      "AI",
+      "telecom",
+      "airline",
+      "space",
+      "NVDA",
+      "AVGO",
+      "AMD",
+      "DAL",
+      "UAL",
+      "TMUS",
+      "AMZN"
+    ]
+  },
+  "members": {
+    "Nancy Pelosi": {
+      "chamber": "House",
+      "party": "D",
+      "state": "CA",
+      "portfolio_size_m": 120.5,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 38.4,
+      "delay_adjusted_1y_pct": 36.1,
+      "committees": [
+        "Speaker Emerita / Former Leadership",
+        "Intelligence (Ex-Officio History)"
+      ],
+      "congress_url": "https://www.congress.gov/member/nancy-pelosi/P000197"
+    },
+    "Ro Khanna": {
+      "chamber": "House",
+      "party": "D",
+      "state": "CA",
+      "portfolio_size_m": 28.4,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 24.8,
+      "delay_adjusted_1y_pct": 23.9,
+      "committees": [
+        "Armed Services",
+        "Oversight and Accountability"
+      ],
+      "congress_url": "https://www.congress.gov/member/ro-khanna/K000389"
+    },
+    "Debbie Wasserman Schultz": {
+      "chamber": "House",
+      "party": "D",
+      "state": "FL",
+      "portfolio_size_m": 0.65,
+      "unique_small_portfolio": true,
+      "return_1y_pct": 48.2,
+      "delay_adjusted_1y_pct": 44.5,
+      "committees": [
+        "Appropriations",
+        "Military Construction, Veterans Affairs"
+      ],
+      "congress_url": "https://www.congress.gov/member/debbie-wasserman-schultz/W000797"
+    },
+    "Tom Suozzi": {
+      "chamber": "House",
+      "party": "D",
+      "state": "NY",
+      "portfolio_size_m": 0.85,
+      "unique_small_portfolio": true,
+      "return_1y_pct": 29.5,
+      "delay_adjusted_1y_pct": 27.1,
+      "committees": [
+        "Ways and Means"
+      ],
+      "congress_url": "https://www.congress.gov/member/thomas-suozzi/S001201"
+    },
+    "John Fetterman": {
+      "chamber": "Senate",
+      "party": "D",
+      "state": "PA",
+      "portfolio_size_m": 0.55,
+      "unique_small_portfolio": true,
+      "return_1y_pct": 21.6,
+      "delay_adjusted_1y_pct": 19.8,
+      "committees": [
+        "Banking, Housing, and Urban Affairs",
+        "Agriculture, Nutrition, and Forestry",
+        "Environment and Public Works"
+      ],
+      "congress_url": "https://www.congress.gov/member/john-fetterman/F000479"
+    },
+    "Markwayne Mullin": {
+      "chamber": "Senate",
+      "party": "R",
+      "state": "OK",
+      "portfolio_size_m": 32.0,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 26.7,
+      "delay_adjusted_1y_pct": 22.9,
+      "committees": [
+        "Armed Services",
+        "Environment and Public Works",
+        "Health, Education, Labor, and Pensions"
+      ],
+      "congress_url": "https://www.congress.gov/member/markwayne-mullin/M001190"
+    },
+    "Dan Crenshaw": {
+      "chamber": "House",
+      "party": "R",
+      "state": "TX",
+      "portfolio_size_m": 1.4,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 22.4,
+      "delay_adjusted_1y_pct": 19.5,
+      "committees": [
+        "Energy and Commerce",
+        "Intelligence"
+      ],
+      "congress_url": "https://www.congress.gov/member/dan-crenshaw/C001120"
+    },
+    "Shelley Moore Capito": {
+      "chamber": "Senate",
+      "party": "R",
+      "state": "WV",
+      "portfolio_size_m": 5.2,
+      "unique_small_portfolio": false,
+      "return_1y_pct": 19.8,
+      "delay_adjusted_1y_pct": 17.4,
+      "committees": [
+        "Appropriations",
+        "Commerce, Science, and Transportation",
+        "Environment and Public Works"
+      ],
+      "congress_url": "https://www.congress.gov/member/shelley-moore-capito/C001047"
+    }
+  }
+}
