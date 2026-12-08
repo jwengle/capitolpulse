@@ -1,0 +1,45 @@
+name: CapitolPulse Daily Congressional, Insider & Exit Alert Digest
+
+on:
+  schedule:
+    # Runs Monday–Friday at 13:00 UTC (7:00 AM CST / 8:00 AM CDT)
+    - cron: '0 13 * * 1-5'
+  workflow_dispatch: # Allows manual testing from the GitHub Actions tab
+
+permissions:
+  contents: write # Needed to commit updated data.json back to the repository
+
+jobs:
+  run-agent:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run CapitolPulse Agent (Tabs 1, 2 & Tab 3 Exit Scanner) & Send Gmail Digest
+        env:
+          SMTP_EMAIL: ${{ secrets.SMTP_EMAIL }}
+          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+          RECIPIENT_EMAIL: ${{ secrets.RECIPIENT_EMAIL || 'engle.jonathan@gmail.com' }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT || 'CapitolPulseResearch engle.jonathan@gmail.com' }}
+        run: |
+          python agent.py
+
+      - name: Commit and push updated data.json
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "CapitolPulse Agent"
+          git add data.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "chore(data): daily automated CapitolPulse update $(date -u +'%Y-%m-%d')" && git push)
