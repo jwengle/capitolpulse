@@ -1,8 +1,8 @@
 {
-  "last_updated_utc": "2026-12-10T14:50:13Z",
+  "last_updated_utc": "2026-12-11T14:42:43Z",
   "scan_window_days_congress": 30,
   "scan_window_days_insider": 90,
-  "sp500_1y_return_pct": 5.02,
+  "sp500_1y_return_pct": 2.11,
   "exit_alerts_count": 0,
   "congress_trades": [
     {
@@ -20,10 +20,9 @@
       "disclosure_date": "2026-11-29",
       "lag_days": 12,
       "purchase_price": 172.3,
-      "current_price": 344.05,
-      "pct_change": 99.68,
+      "current_price": 330.84,
+      "pct_change": 92.01,
       "sparkline": [
-        331.98,
         345.22,
         364.36,
         347.01,
@@ -44,9 +43,10 @@
         310.22,
         312.04,
         316.37,
-        344.05
+        322.66,
+        330.84
       ],
-      "purchase_idx": 5,
+      "purchase_idx": 4,
       "return_1y_pct": 29.5,
       "delay_adjusted_1y_pct": 27.1,
       "lag_gap_pct": 2.4,
@@ -83,10 +83,9 @@
       "disclosure_date": "2026-12-01",
       "lag_days": 17,
       "purchase_price": 518.2,
-      "current_price": 618.98,
-      "pct_change": 19.45,
+      "current_price": 617.43,
+      "pct_change": 19.15,
       "sparkline": [
-        599.56,
         606.45,
         600.53,
         592.53,
@@ -107,9 +106,10 @@
         618.24,
         623.01,
         621.81,
-        618.98
+        618.35,
+        617.43
       ],
-      "purchase_idx": 4,
+      "purchase_idx": 3,
       "return_1y_pct": 26.7,
       "delay_adjusted_1y_pct": 22.9,
       "lag_gap_pct": 3.8,
@@ -146,10 +146,9 @@
       "disclosure_date": "2026-12-02",
       "lag_days": 14,
       "purchase_price": 61.4,
-      "current_price": 190.59,
-      "pct_change": 210.41,
+      "current_price": 175.75,
+      "pct_change": 186.24,
       "sparkline": [
-        168.82,
         172.4,
         171.58,
         167.99,
@@ -170,9 +169,10 @@
         177.56,
         184.42,
         188.41,
-        190.59
+        180.87,
+        175.75
       ],
-      "purchase_idx": 6,
+      "purchase_idx": 5,
       "return_1y_pct": 24.8,
       "delay_adjusted_1y_pct": 23.9,
       "lag_gap_pct": 0.9,
@@ -209,10 +209,9 @@
       "disclosure_date": "2026-12-03",
       "lag_days": 14,
       "purchase_price": 462.5,
-      "current_price": 535.57,
-      "pct_change": 15.8,
+      "current_price": 526.69,
+      "pct_change": 13.88,
       "sparkline": [
-        547.89,
         547.03,
         542.62,
         538.6,
@@ -233,9 +232,10 @@
         546.05,
         540.0,
         541.07,
-        535.57
+        524.58,
+        526.69
       ],
-      "purchase_idx": 7,
+      "purchase_idx": 6,
       "return_1y_pct": 48.2,
       "delay_adjusted_1y_pct": 44.5,
       "lag_gap_pct": 3.7,
@@ -272,10 +272,9 @@
       "disclosure_date": "2026-11-16",
       "lag_days": 45,
       "purchase_price": 67.06,
-      "current_price": 60.64,
-      "pct_change": -9.57,
+      "current_price": 60.18,
+      "pct_change": -10.26,
       "sparkline": [
-        63.26,
         64.54,
         62.69,
         62.15,
@@ -296,7 +295,8 @@
         58.98,
         59.46,
         59.94,
-        60.64
+        59.99,
+        60.18
       ],
       "purchase_idx": 0,
       "return_1y_pct": 34.5,
@@ -323,354 +323,314 @@
   ],
   "quarantined_congress": [
     {
-      "member": "Gilbert Cisneros",
+      "member": "David J. Taylor",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
-    },
-    {
-      "member": "Gilbert Cisneros",
-      "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
-    },
-    {
-      "member": "Gilbert Cisneros",
-      "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
-    },
-    {
-      "member": "Gilbert Cisneros",
-      "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
-    },
-    {
-      "member": "Gilbert Cisneros",
-      "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
-    },
-    {
-      "member": "Gilbert Cisneros",
-      "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
-    },
-    {
-      "member": "Gilbert Cisneros",
-      "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
-    },
-    {
-      "member": "Gilbert Cisneros",
-      "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "David J. Taylor",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "David J. Taylor",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "David J. Taylor",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "David J. Taylor",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "David J. Taylor",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "David J. Taylor",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "David J. Taylor",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "David J. Taylor",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "David J. Taylor",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
-    },
-    {
-      "member": "David J. Taylor",
-      "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Jonathan Jackson",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Jonathan Jackson",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     },
     {
       "member": "Harriet Hageman",
       "reason": "Excluded: Reported purchases and sales on the same day.",
-      "last_checked": "2026-12-10"
+      "last_checked": "2026-12-11"
     }
   ],
   "insider_trades": [
@@ -809,10 +769,9 @@
       "company": "Palantir Technologies Inc.",
       "entry_date": "2026-12-03",
       "entry_price": 66.4,
-      "current_price": 190.87,
-      "pct_change": 187.45,
+      "current_price": 175.62,
+      "pct_change": 164.49,
       "sparkline": [
-        168.82,
         172.4,
         171.58,
         167.99,
@@ -833,12 +792,13 @@
         177.56,
         184.42,
         188.41,
-        190.87
+        180.87,
+        175.62
       ],
-      "purchase_idx": 16,
+      "purchase_idx": 15,
       "notes": "Imitated House Armed Services committee-overlap purchase.",
       "status": "HOLDING",
-      "last_scanned_utc": "2026-12-10T14:50:13Z",
+      "last_scanned_utc": "2026-12-11T14:42:43Z",
       "exit_events": []
     },
     {
@@ -849,10 +809,9 @@
       "company": "Vertex Pharmaceuticals Incorpor",
       "entry_date": "2026-11-15",
       "entry_price": 464.8,
-      "current_price": 536.23,
-      "pct_change": 15.37,
+      "current_price": 526.69,
+      "pct_change": 13.32,
       "sparkline": [
-        547.89,
         547.03,
         542.62,
         538.6,
@@ -873,16 +832,22 @@
         546.05,
         540.0,
         541.07,
-        536.23
+        524.58,
+        526.69
       ],
-      "purchase_idx": 4,
+      "purchase_idx": 3,
       "notes": "Imitated CEO $2.45M Direct Code P open-market purchase.",
       "status": "HOLDING",
-      "last_scanned_utc": "2026-12-10T14:50:13Z",
+      "last_scanned_utc": "2026-12-11T14:42:43Z",
       "exit_events": []
     }
   ],
   "changelog": [
+    {
+      "timestamp": "2026-12-11T14:42:43Z",
+      "action": "SCHEDULED_RUN",
+      "summary": "Scanned House/Senate & SEC Form 4. Added 0 Congressional, 0 Insider Code P. Imitated Exit Scanner: 2 checked, 0 HIGH-PRIORITY RED ALERTS."
+    },
     {
       "timestamp": "2026-12-10T14:50:13Z",
       "action": "SCHEDULED_RUN",
