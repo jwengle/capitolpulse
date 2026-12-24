@@ -1,8 +1,8 @@
 {
-  "last_updated_utc": "2026-12-23T13:50:25Z",
+  "last_updated_utc": "2026-12-24T13:51:04Z",
   "scan_window_days_congress": 30,
   "scan_window_days_insider": 90,
-  "sp500_1y_return_pct": NaN,
+  "sp500_1y_return_pct": 6.44,
   "exit_alerts_count": 0,
   "congress_trades": [
     {
@@ -20,10 +20,9 @@
       "disclosure_date": "2026-11-29",
       "lag_days": 12,
       "purchase_price": 172.3,
-      "current_price": NaN,
-      "pct_change": NaN,
+      "current_price": 399.65,
+      "pct_change": 131.95,
       "sparkline": [
-        303.85,
         312.97,
         300.53,
         300.31,
@@ -44,7 +43,8 @@
         388.33,
         390.33,
         399.79,
-        NaN
+        388.94,
+        399.65
       ],
       "purchase_idx": 0,
       "return_1y_pct": 29.5,
@@ -83,10 +83,9 @@
       "disclosure_date": "2026-12-01",
       "lag_days": 17,
       "purchase_price": 518.2,
-      "current_price": NaN,
-      "pct_change": NaN,
+      "current_price": 620.56,
+      "pct_change": 19.75,
       "sparkline": [
-        562.17,
         568.3,
         583.17,
         595.71,
@@ -107,7 +106,8 @@
         582.65,
         601.16,
         609.81,
-        NaN
+        614.74,
+        620.56
       ],
       "purchase_idx": 0,
       "return_1y_pct": 26.7,
@@ -146,10 +146,9 @@
       "disclosure_date": "2026-12-02",
       "lag_days": 14,
       "purchase_price": 61.4,
-      "current_price": NaN,
-      "pct_change": NaN,
+      "current_price": 207.83,
+      "pct_change": 238.49,
       "sparkline": [
-        143.49,
         159.36,
         161.18,
         163.59,
@@ -170,7 +169,8 @@
         194.8,
         204.26,
         207.04,
-        NaN
+        205.75,
+        207.83
       ],
       "purchase_idx": 0,
       "return_1y_pct": 24.8,
@@ -209,10 +209,9 @@
       "disclosure_date": "2026-12-03",
       "lag_days": 14,
       "purchase_price": 462.5,
-      "current_price": NaN,
-      "pct_change": NaN,
+      "current_price": 522.31,
+      "pct_change": 12.93,
       "sparkline": [
-        515.02,
         538.54,
         563.92,
         564.12,
@@ -233,7 +232,8 @@
         528.35,
         524.96,
         524.14,
-        NaN
+        517.44,
+        522.31
       ],
       "purchase_idx": 0,
       "return_1y_pct": 48.2,
@@ -646,10 +646,9 @@
       "company": "Palantir Technologies Inc.",
       "entry_date": "2026-12-03",
       "entry_price": 66.4,
-      "current_price": NaN,
-      "pct_change": NaN,
+      "current_price": 207.83,
+      "pct_change": 213.0,
       "sparkline": [
-        143.49,
         159.36,
         161.18,
         163.59,
@@ -670,12 +669,13 @@
         194.8,
         204.26,
         207.04,
-        NaN
+        205.75,
+        207.83
       ],
-      "purchase_idx": 8,
+      "purchase_idx": 7,
       "notes": "Imitated House Armed Services committee-overlap purchase.",
       "status": "HOLDING",
-      "last_scanned_utc": "2026-12-23T13:50:25Z",
+      "last_scanned_utc": "2026-12-24T13:51:04Z",
       "exit_events": []
     },
     {
@@ -686,10 +686,9 @@
       "company": "Vertex Pharmaceuticals Incorpor",
       "entry_date": "2026-11-15",
       "entry_price": 464.8,
-      "current_price": NaN,
-      "pct_change": NaN,
+      "current_price": 522.31,
+      "pct_change": 12.37,
       "sparkline": [
-        515.02,
         538.54,
         563.92,
         564.12,
@@ -710,16 +709,22 @@
         528.35,
         524.96,
         524.14,
-        NaN
+        517.44,
+        522.31
       ],
       "purchase_idx": 0,
       "notes": "Imitated CEO $2.45M Direct Code P open-market purchase.",
       "status": "HOLDING",
-      "last_scanned_utc": "2026-12-23T13:50:25Z",
+      "last_scanned_utc": "2026-12-24T13:51:04Z",
       "exit_events": []
     }
   ],
   "changelog": [
+    {
+      "timestamp": "2026-12-24T13:51:04Z",
+      "action": "SCHEDULED_RUN",
+      "summary": "Scanned House/Senate & SEC Form 4. Added 0 Congressional, 0 Insider Code P. Imitated Exit Scanner: 2 checked, 0 HIGH-PRIORITY RED ALERTS."
+    },
     {
       "timestamp": "2026-12-23T13:50:25Z",
       "action": "SCHEDULED_RUN",
