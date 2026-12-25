@@ -1,8 +1,8 @@
 {
-  "last_updated_utc": "2026-12-24T13:51:04Z",
+  "last_updated_utc": "2026-12-25T13:45:14Z",
   "scan_window_days_congress": 30,
   "scan_window_days_insider": 90,
-  "sp500_1y_return_pct": 6.44,
+  "sp500_1y_return_pct": 7.23,
   "exit_alerts_count": 0,
   "congress_trades": [
     {
@@ -20,10 +20,9 @@
       "disclosure_date": "2026-11-29",
       "lag_days": 12,
       "purchase_price": 172.3,
-      "current_price": 399.65,
-      "pct_change": 131.95,
+      "current_price": 398.38,
+      "pct_change": 131.21,
       "sparkline": [
-        312.97,
         300.53,
         300.31,
         311.76,
@@ -44,7 +43,8 @@
         390.33,
         399.79,
         388.94,
-        399.65
+        399.65,
+        398.38
       ],
       "purchase_idx": 0,
       "return_1y_pct": 29.5,
@@ -83,10 +83,9 @@
       "disclosure_date": "2026-12-01",
       "lag_days": 17,
       "purchase_price": 518.2,
-      "current_price": 620.56,
-      "pct_change": 19.75,
+      "current_price": 624.79,
+      "pct_change": 20.57,
       "sparkline": [
-        568.3,
         583.17,
         595.71,
         602.31,
@@ -107,7 +106,8 @@
         601.16,
         609.81,
         614.74,
-        620.56
+        620.56,
+        624.79
       ],
       "purchase_idx": 0,
       "return_1y_pct": 26.7,
@@ -146,10 +146,9 @@
       "disclosure_date": "2026-12-02",
       "lag_days": 14,
       "purchase_price": 61.4,
-      "current_price": 207.83,
-      "pct_change": 238.49,
+      "current_price": 208.16,
+      "pct_change": 239.02,
       "sparkline": [
-        159.36,
         161.18,
         163.59,
         172.17,
@@ -170,7 +169,8 @@
         204.26,
         207.04,
         205.75,
-        207.83
+        207.83,
+        208.16
       ],
       "purchase_idx": 0,
       "return_1y_pct": 24.8,
@@ -209,10 +209,9 @@
       "disclosure_date": "2026-12-03",
       "lag_days": 14,
       "purchase_price": 462.5,
-      "current_price": 522.31,
-      "pct_change": 12.93,
+      "current_price": 525.41,
+      "pct_change": 13.6,
       "sparkline": [
-        538.54,
         563.92,
         564.12,
         534.57,
@@ -233,7 +232,8 @@
         524.96,
         524.14,
         517.44,
-        522.31
+        522.31,
+        525.41
       ],
       "purchase_idx": 0,
       "return_1y_pct": 48.2,
@@ -646,10 +646,9 @@
       "company": "Palantir Technologies Inc.",
       "entry_date": "2026-12-03",
       "entry_price": 66.4,
-      "current_price": 207.83,
-      "pct_change": 213.0,
+      "current_price": 208.16,
+      "pct_change": 213.49,
       "sparkline": [
-        159.36,
         161.18,
         163.59,
         172.17,
@@ -670,12 +669,13 @@
         204.26,
         207.04,
         205.75,
-        207.83
+        207.83,
+        208.16
       ],
-      "purchase_idx": 7,
+      "purchase_idx": 6,
       "notes": "Imitated House Armed Services committee-overlap purchase.",
       "status": "HOLDING",
-      "last_scanned_utc": "2026-12-24T13:51:04Z",
+      "last_scanned_utc": "2026-12-25T13:45:14Z",
       "exit_events": []
     },
     {
@@ -686,10 +686,9 @@
       "company": "Vertex Pharmaceuticals Incorpor",
       "entry_date": "2026-11-15",
       "entry_price": 464.8,
-      "current_price": 522.31,
-      "pct_change": 12.37,
+      "current_price": 525.41,
+      "pct_change": 13.04,
       "sparkline": [
-        538.54,
         563.92,
         564.12,
         534.57,
@@ -710,16 +709,22 @@
         524.96,
         524.14,
         517.44,
-        522.31
+        522.31,
+        525.41
       ],
       "purchase_idx": 0,
       "notes": "Imitated CEO $2.45M Direct Code P open-market purchase.",
       "status": "HOLDING",
-      "last_scanned_utc": "2026-12-24T13:51:04Z",
+      "last_scanned_utc": "2026-12-25T13:45:14Z",
       "exit_events": []
     }
   ],
   "changelog": [
+    {
+      "timestamp": "2026-12-25T13:45:14Z",
+      "action": "SCHEDULED_RUN",
+      "summary": "Scanned House/Senate & SEC Form 4. Added 0 Congressional, 0 Insider Code P. Imitated Exit Scanner: 2 checked, 0 HIGH-PRIORITY RED ALERTS."
+    },
     {
       "timestamp": "2026-12-24T13:51:04Z",
       "action": "SCHEDULED_RUN",
