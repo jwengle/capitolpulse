@@ -1,5 +1,5 @@
 {
-  "last_updated_utc": "2026-12-25T13:45:14Z",
+  "last_updated_utc": "2026-12-28T13:55:08Z",
   "scan_window_days_congress": 30,
   "scan_window_days_insider": 90,
   "sp500_1y_return_pct": 7.23,
@@ -675,7 +675,7 @@
       "purchase_idx": 6,
       "notes": "Imitated House Armed Services committee-overlap purchase.",
       "status": "HOLDING",
-      "last_scanned_utc": "2026-12-25T13:45:14Z",
+      "last_scanned_utc": "2026-12-28T13:55:08Z",
       "exit_events": []
     },
     {
@@ -715,11 +715,16 @@
       "purchase_idx": 0,
       "notes": "Imitated CEO $2.45M Direct Code P open-market purchase.",
       "status": "HOLDING",
-      "last_scanned_utc": "2026-12-25T13:45:14Z",
+      "last_scanned_utc": "2026-12-28T13:55:08Z",
       "exit_events": []
     }
   ],
   "changelog": [
+    {
+      "timestamp": "2026-12-28T13:55:08Z",
+      "action": "SCHEDULED_RUN",
+      "summary": "Scanned House/Senate & SEC Form 4. Added 0 Congressional, 0 Insider Code P. Imitated Exit Scanner: 2 checked, 0 HIGH-PRIORITY RED ALERTS."
+    },
     {
       "timestamp": "2026-12-25T13:45:14Z",
       "action": "SCHEDULED_RUN",
